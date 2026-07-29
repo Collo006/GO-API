@@ -176,3 +176,16 @@ EXIT;
 - QueryRow() is used for one expected row
 - rows.Scan() transfers data from the current db row into the struct. the &alb is used to detec the adressess of the variables so it can write values into them.
 - rows.Err() is used to check if there are any other errors during the iteration not during the initial query or the individual Scan() calls
+
+### Query for a single row
+- Use DB.QueryRow to execute a SELECT statement to query for an album with the specified ID.
+- Use Row.Scan to copy column values into struct fields.
+- Check for an error from Scan.
+- The special error sql.ErrNoRows indicates that the query returned no rows. Typically that error is worth replacing with more specific text, such as “no such album” here.
+
+### Add album/Data
+- Use DB.Exec to execute an INSERT statement.
+Like Query, Exec takes an SQL statement followed by parameter values for the SQL statement.
+- Check for an error from the attempt to INSERT.
+- Retrieve the ID of the inserted database row using Result.LastInsertId.
+- Check for an error from the attempt to retrieve the ID.
